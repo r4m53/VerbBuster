@@ -12,8 +12,8 @@ export async function playAwardFanfare(tier = 'bronze') {
   const compressor = context.createDynamicsCompressor();
   master.gain.setValueAtTime(0.0001, start);
   master.gain.exponentialRampToValueAtTime(0.62, start + 0.04);
-  master.gain.setValueAtTime(0.62, start + 3.05);
-  master.gain.exponentialRampToValueAtTime(0.0001, start + 3.5);
+  master.gain.setValueAtTime(0.62, start + 3.95);
+  master.gain.exponentialRampToValueAtTime(0.0001, start + 4.5);
   compressor.threshold.value = -18;
   compressor.knee.value = 12;
   compressor.ratio.value = 4;
@@ -21,7 +21,7 @@ export async function playAwardFanfare(tier = 'bronze') {
   compressor.release.value = 0.22;
   master.connect(compressor); compressor.connect(context.destination);
 
-  const tierOrder = ['bronze', 'silver', 'gold', 'platinum', 'ruby', 'emerald', 'diamond'];
+  const tierOrder = ['bronze', 'silver', 'gold', 'platinum', 'ruby', 'emerald', 'diamond', 'vibranium', 'adamantium', 'uru'];
   const level = Math.max(0, tierOrder.indexOf(String(tier).toLowerCase()));
   const melody = [
     [261.63, 0, 0.34], [329.63, 0.28, 0.34], [392, 0.56, 0.5],
@@ -29,6 +29,9 @@ export async function playAwardFanfare(tier = 'bronze') {
   ];
   if (level >= 1) melody.push([1046.5, 2.18, 0.75]);
   if (level >= 2) melody.push([1318.51, 2.48, 0.8]);
+  if (level >= 7) melody.push([1567.98, 2.78, 0.78]);
+  if (level >= 8) melody.push([1760, 3.08, 0.82]);
+  if (level >= 9) melody.push([2093, 3.38, 0.9]);
   for (const [frequency, offset, duration] of melody) {
     const oscillator = context.createOscillator();
     const gain = context.createGain();
@@ -47,6 +50,9 @@ export async function playAwardFanfare(tier = 'bronze') {
   if (level >= 4) supportingNotes.push([523.25, 2.48, 0.85]);
   if (level >= 5) supportingNotes.push([659.25, 2.72, 0.7]);
   if (level >= 6) supportingNotes.push([783.99, 2.88, 0.62], [1046.5, 3.02, 0.5]);
+  if (level >= 7) supportingNotes.push([392, 3.18, 0.88]);
+  if (level >= 8) supportingNotes.push([523.25, 3.42, 0.78]);
+  if (level >= 9) supportingNotes.push([659.25, 3.68, 0.72], [1046.5, 3.88, 0.58]);
   for (const [frequency, offset, duration] of supportingNotes) {
     const oscillator = context.createOscillator(); const gain = context.createGain();
     oscillator.type = level >= 5 ? 'sawtooth' : 'triangle'; oscillator.frequency.value = frequency;

@@ -22,10 +22,10 @@ let pendingAward = null;
 let welcomeShown = false;
 
 const UNIT_THEMES = {
-  'pj-masks': { label: 'PJ Masks', character: 'Gekko', image: 'assets/certificate-characters/01-pj-masks-gekko.png', color: '#62b44b' },
-  'paw-patrol': { label: 'Paw Patrol', character: 'Marshall', image: 'assets/certificate-characters/04-paw-patrol-marshall.png', color: '#e83f38' },
-  avatar: { label: 'Avatar', character: 'Aang', image: 'assets/certificate-characters/09-avatar-aang.png', color: '#f2b63d' },
-  'harry-potter': { label: 'Harry Potter', character: 'Harry', image: 'assets/certificate-characters/12-harry-potter-harry.png', color: '#244d41' },
+  'pj-masks': { label: 'PJ Masks', character: 'Gekko', image: 'assets/characters/gekko.png', color: '#62b44b' },
+  'paw-patrol': { label: 'Paw Patrol', character: 'Marshall', image: 'assets/characters/marshall.png', color: '#e83f38' },
+  avatar: { label: 'Avatar', character: 'Aang', image: 'assets/characters/aang.png', color: '#f2b63d' },
+  'harry-potter': { label: 'Harry Potter', character: 'Harry', image: 'assets/characters/harry.png', color: '#244d41' },
   'dragon-ball': { label: 'Dragon Ball', character: 'Goku', image: 'assets/certificate-characters/21-dragon-ball-goku.png', color: '#f1842b' }
 };
 
